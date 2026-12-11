@@ -26,7 +26,6 @@
   const html = document.documentElement;
   // Texte aus _locales (Englisch als Standard, Deutsch je nach Browsersprache).
   const msg = (key, ...subs) => api.i18n.getMessage(key, subs) || key;
-  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   let settings = { width: 320, collapsed: false, push: true, depth: 99, track: true };
   // current: zuletzt über die Leiste angesprungener Eintrag; position: Eintrag der aktuellen Leseposition
@@ -341,26 +340,32 @@
         .status { color: #ff8a80; }
       }
     </style>
-    <button class="tab" type="button" title="${esc(msg('tabTitle'))}" hidden>${esc(msg('tabLabel'))}</button>
-    <aside class="panel" aria-label="${esc(msg('sidebarLabel'))}">
+    <button class="tab" type="button" data-i18n-title="tabTitle" data-i18n="tabLabel" hidden></button>
+    <aside class="panel" data-i18n-label="sidebarLabel">
       <header>
-        <strong>${esc(msg('heading'))}</strong>
-        <button class="icon" type="button" data-act="refresh" title="${esc(msg('refresh'))}">↻</button>
-        <button class="icon" type="button" data-act="track" title="${esc(msg('track'))}">◎</button>
-        <button class="icon" type="button" data-act="push" title="${esc(msg('push'))}">⇔</button>
-        <button class="icon" type="button" data-act="collapse" title="${esc(msg('collapse'))}">«</button>
+        <strong data-i18n="heading"></strong>
+        <button class="icon" type="button" data-act="refresh" data-i18n-title="refresh">↻</button>
+        <button class="icon" type="button" data-act="track" data-i18n-title="track">◎</button>
+        <button class="icon" type="button" data-act="push" data-i18n-title="push">⇔</button>
+        <button class="icon" type="button" data-act="collapse" data-i18n-title="collapse">«</button>
       </header>
-      <select aria-label="${esc(msg('levels'))}">
-        <option value="99">${esc(msg('levelsAll'))}</option>
-        <option value="1">${esc(msg('levelsChapters'))}</option>
-        <option value="2">${esc(msg('levelsUpTo', '2'))}</option>
-        <option value="3">${esc(msg('levelsUpTo', '3'))}</option>
-        <option value="4">${esc(msg('levelsUpTo', '4'))}</option>
+      <select data-i18n-label="levels">
+        <option value="99" data-i18n="levelsAll"></option>
+        <option value="1" data-i18n="levelsChapters"></option>
+        <option value="2" data-i18n="levelsUpTo"></option>
+        <option value="3" data-i18n="levelsUpTo"></option>
+        <option value="4" data-i18n="levelsUpTo"></option>
       </select>
       <p class="status" role="status"></p>
       <ol></ol>
-      <div class="resize" title="${esc(msg('resize'))}"></div>
+      <div class="resize" data-i18n-title="resize"></div>
     </aside>`;
+  // Texte erst nach dem Einsetzen des (festen) Markups setzen, nie als HTML.
+  for (const el of root.querySelectorAll('[data-i18n]')) {
+    el.textContent = el.dataset.i18n === 'levelsUpTo' ? msg('levelsUpTo', el.value) : msg(el.dataset.i18n);
+  }
+  for (const el of root.querySelectorAll('[data-i18n-title]')) el.title = msg(el.dataset.i18nTitle);
+  for (const el of root.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', msg(el.dataset.i18nLabel));
   const $ = s => root.querySelector(s);
   const panel = $('.panel'), tab = $('.tab'), list = $('ol'), status = $('.status'), depth = $('select');
 
