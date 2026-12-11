@@ -24,6 +24,9 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const norm = s => (s || '').replace(/\s+/g, ' ').trim();
   const html = document.documentElement;
+  // Texte aus _locales (Englisch als Standard, Deutsch je nach Browsersprache).
+  const msg = (key, ...subs) => api.i18n.getMessage(key, subs) || key;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
   let settings = { width: 320, collapsed: false, push: true, depth: 99, track: true };
   // current: zuletzt über die Leiste angesprungener Eintrag; position: Eintrag der aktuellen Leseposition
@@ -116,9 +119,9 @@
     if (!wasOpen) html.classList.add('ktoc-busy');
     try {
       if (!wasOpen) {
-        if (!clickTocButton()) throw new Error('Inhaltsverzeichnis-Knopf des Readers nicht gefunden.');
+        if (!clickTocButton()) throw new Error(msg('errNoButton'));
         if (!await waitFor(() => document.querySelector(SEL.entry))) {
-          throw new Error('Das Inhaltsverzeichnis des Readers hat sich nicht geöffnet.');
+          throw new Error(msg('errNotOpened'));
         }
       }
       return await fn();
@@ -128,7 +131,7 @@
         const closed = await closeMenu();
         await sleep(150);
         html.classList.remove('ktoc-busy');
-        if (!closed) setStatus('Das Kindle-Menü ließ sich nicht schließen.');
+        if (!closed) setStatus(msg('errNotClosed'));
         // Fokus zurückgeben, damit Blättern mit den Pfeiltasten weitergeht.
         if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
       }
@@ -150,7 +153,7 @@
 
   const harvest = () => run(() => withMenu(async () => {
     const r = readEntries();
-    if (!r.entries.length) throw new Error('Im Inhaltsverzeichnis des Readers wurden keine Einträge gefunden.');
+    if (!r.entries.length) throw new Error(msg('errNoEntries'));
     book.entries = r.entries;
     if (r.position >= 0) book.position = r.position;
     lastReaderPos = null; // mit den neuen Kapitelpositionen neu einordnen
@@ -175,7 +178,7 @@
       await withMenu(async () => {
         const btns = [...document.querySelectorAll(SEL.entry)];
         const btn = btns[i] && titleOf(btns[i]) === want.title ? btns[i] : btns.find(b => titleOf(b) === want.title);
-        if (!btn) throw new Error('Eintrag im Reader nicht gefunden – Verzeichnis mit ↻ neu einlesen.');
+        if (!btn) throw new Error(msg('errEntryMissing'));
         btn.click();
       }, { selfClosing: true });
     }
@@ -338,25 +341,25 @@
         .status { color: #ff8a80; }
       }
     </style>
-    <button class="tab" type="button" title="Inhaltsverzeichnis anzeigen" hidden>☰ Inhalt</button>
-    <aside class="panel" aria-label="Inhaltsverzeichnis">
+    <button class="tab" type="button" title="${esc(msg('tabTitle'))}" hidden>${esc(msg('tabLabel'))}</button>
+    <aside class="panel" aria-label="${esc(msg('sidebarLabel'))}">
       <header>
-        <strong>Inhalt</strong>
-        <button class="icon" type="button" data-act="refresh" title="Inhaltsverzeichnis neu einlesen">↻</button>
-        <button class="icon" type="button" data-act="track" title="Aktuelle Leseposition beim Blättern mitführen (blauer Balken)">◎</button>
-        <button class="icon" type="button" data-act="push" title="Reader neben die Leiste schieben (aus: Leiste liegt über dem Reader)">⇔</button>
-        <button class="icon" type="button" data-act="collapse" title="Leiste einklappen">«</button>
+        <strong>${esc(msg('heading'))}</strong>
+        <button class="icon" type="button" data-act="refresh" title="${esc(msg('refresh'))}">↻</button>
+        <button class="icon" type="button" data-act="track" title="${esc(msg('track'))}">◎</button>
+        <button class="icon" type="button" data-act="push" title="${esc(msg('push'))}">⇔</button>
+        <button class="icon" type="button" data-act="collapse" title="${esc(msg('collapse'))}">«</button>
       </header>
-      <select aria-label="Angezeigte Ebenen">
-        <option value="99">Alle Ebenen</option>
-        <option value="1">Nur Kapitel</option>
-        <option value="2">Bis Ebene 2</option>
-        <option value="3">Bis Ebene 3</option>
-        <option value="4">Bis Ebene 4</option>
+      <select aria-label="${esc(msg('levels'))}">
+        <option value="99">${esc(msg('levelsAll'))}</option>
+        <option value="1">${esc(msg('levelsChapters'))}</option>
+        <option value="2">${esc(msg('levelsUpTo', '2'))}</option>
+        <option value="3">${esc(msg('levelsUpTo', '3'))}</option>
+        <option value="4">${esc(msg('levelsUpTo', '4'))}</option>
       </select>
       <p class="status" role="status"></p>
       <ol></ol>
-      <div class="resize" title="Breite ändern"></div>
+      <div class="resize" title="${esc(msg('resize'))}"></div>
     </aside>`;
   const $ = s => root.querySelector(s);
   const panel = $('.panel'), tab = $('.tab'), list = $('ol'), status = $('.status'), depth = $('select');
@@ -367,7 +370,7 @@
     list.replaceChildren();
     if (!book) return;
     if (!book.entries.length) {
-      if (!status.textContent) setStatus('Noch kein Inhaltsverzeichnis eingelesen – ↻ drücken.');
+      if (!status.textContent) setStatus(msg('notLoaded'));
       return;
     }
     let focusBtn = null;
@@ -384,7 +387,7 @@
       b.title = e.title;
       b.style.setProperty('--indent', 10 + e.level * 14 + 'px');
       if (i === position) b.setAttribute('aria-current', 'location');
-      if (i === book.current) { b.classList.add('jumped'); b.title += ' (zuletzt angesprungen)'; }
+      if (i === book.current) { b.classList.add('jumped'); b.title += msg('jumpedSuffix'); }
       if (i === target) focusBtn = b;
       b.addEventListener('click', () => go(i));
       li.append(b);
@@ -492,7 +495,7 @@
 
     const menu = await waitFor(() => document.querySelector(SEL.tocButton) && document.querySelector(SEL.menu), 60000);
     if (asinOf() !== asin) return;
-    if (!menu) { setStatus('Reader nicht erkannt – hat Amazon die Seite umgebaut?'); return; }
+    if (!menu) { setStatus(msg('readerNotFound')); return; }
     if (!menu.dataset.ktocObserved) { menu.dataset.ktocObserved = '1'; observeMenu(menu); }
     // Neu einlesen, wenn noch nichts gespeichert ist oder der Speicher aus einer Version ohne Positionen stammt.
     if (!book.entries.length || book.entries.some(e => e.pos === undefined)) {

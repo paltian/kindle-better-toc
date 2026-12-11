@@ -1,0 +1,65 @@
+# Store listing (addons.mozilla.org)
+
+Texts to paste into the Developer Hub. Name and description in the package come from `_locales`.
+
+- **Name:** Better TOC for Kindle Cloud Reader
+- **Categories:** Other
+- **License:** MIT
+- **Homepage:** https://github.com/paltian/kindle-better-toc
+- **Support site:** https://github.com/paltian/kindle-better-toc/issues
+- **Privacy policy:** not needed – the extension collects and transmits no data
+  (`data_collection_permissions: none`).
+- **Icon:** `icons/icon-128.png`
+- **Screenshots:** `store/screenshot-1.png`, `store/screenshot-2.png` (1280×800; book pages blurred)
+
+## English
+
+**Summary** (max. 250 characters)
+
+> Shows the table of contents of the Kindle Cloud Reader as a permanently visible sidebar, highlights the current chapter and jumps to chapters instantly. Unofficial, not affiliated with Amazon.
+
+**Description**
+
+> The table of contents in Amazon's Kindle Cloud Reader (read.amazon.com) is hidden in a menu that closes again and again. This extension shows it as a fixed sidebar next to the book.
+>
+> • Click an entry to jump straight to the chapter.
+> • A blue bar marks the chapter you are currently reading and moves along as you turn pages.
+> • A yellow marker shows the entry you last jumped to, so you can find your way back.
+> • Limit the list to chapters or a few levels, resize or collapse the sidebar.
+> • The reader moves next to the sidebar (two-page layout stays fully visible) – or let the sidebar overlap it.
+>
+> The table of contents is read once per book from Kindle's own menu and stored locally. The extension does not read book content, does not touch copy protection and sends no data anywhere.
+>
+> English and German user interface.
+>
+> This is an unofficial project and not affiliated with Amazon. Kindle is a trademark of Amazon.com, Inc. or its affiliates.
+
+## Deutsch
+
+**Zusammenfassung** (max. 250 Zeichen)
+
+> Zeigt das Inhaltsverzeichnis des Kindle-Web-Readers als dauerhaft sichtbare Seitenleiste, markiert das aktuelle Kapitel und springt sofort zu Kapiteln. Inoffiziell, keine Verbindung zu Amazon.
+
+**Beschreibung**
+
+> Das Inhaltsverzeichnis im Kindle Cloud Reader von Amazon (read.amazon.com) steckt in einem Menü, das sich immer wieder schließt. Diese Erweiterung zeigt es als feste Leiste neben dem Buch.
+>
+> • Klick auf einen Eintrag springt direkt zum Kapitel.
+> • Ein blauer Balken markiert das Kapitel, in dem du gerade liest, und wandert beim Blättern mit.
+> • Eine gelbe Markierung zeigt den zuletzt angesprungenen Eintrag, damit du zurückfindest.
+> • Liste auf Kapitel oder einige Ebenen begrenzen, Leiste in der Breite ändern oder einklappen.
+> • Der Reader rückt neben die Leiste (die Doppelseite bleibt vollständig sichtbar) – oder die Leiste liegt darüber.
+>
+> Das Inhaltsverzeichnis wird einmal pro Buch aus Kindles eigenem Menü gelesen und lokal gespeichert. Die Erweiterung liest keine Buchinhalte, berührt den Kopierschutz nicht und sendet keine Daten.
+>
+> Oberfläche auf Deutsch und Englisch.
+>
+> Inoffizielles Projekt, keine Verbindung zu Amazon. Kindle ist eine Marke von Amazon.com, Inc. oder verbundenen Unternehmen.
+
+## Notes for reviewers
+
+> The extension runs a single content script on the Kindle Cloud Reader (read.amazon.com and regional variants). No remote code, no minification, no network requests, only the `storage` permission.
+>
+> To avoid re-opening Kindle's slow table-of-contents menu, the content script reads three values from the page's React component data via `wrappedJSObject` (read-only, located by property name): `tocNode.position` of the menu entries (chapter positions, read once per book), `currentPosition` in the reader state (polled twice per second to highlight the current chapter), and calls the page's own `moveToPosition(position)` navigation function when the user clicks a chapter – the same function Kindle's own menu uses. It also reports a narrower `innerWidth` to the page while the sidebar takes up space, so the reader lays out its pages in the remaining area (`patchViewport` in `content.js`).
+>
+> The book content and its DRM are not accessed.

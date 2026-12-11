@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "Better TOC for Kindle Cloud Reader",
+    "description": "Name of the extension"
+  },
+  "extDescription": {
+    "message": "Shows the table of contents of the Kindle Cloud Reader as a permanently visible sidebar, highlights the current chapter and jumps to chapters instantly.",
+    "description": "Extension description"
+  },
+  "tabTitle": {
+    "message": "Show table of contents",
+    "description": "Tooltip of the tab shown when the sidebar is collapsed"
+  },
+  "tabLabel": {
+    "message": "☰ Contents",
+    "description": "Label of the tab shown when the sidebar is collapsed"
+  },
+  "sidebarLabel": {
+    "message": "Table of contents",
+    "description": "Accessible name of the sidebar"
+  },
+  "heading": {
+    "message": "Contents",
+    "description": "Sidebar heading"
+  },
+  "refresh": {
+    "message": "Re-read the table of contents",
+    "description": "Tooltip of the ↻ button"
+  },
+  "track": {
+    "message": "Follow the current reading position while turning pages (blue bar)",
+    "description": "Tooltip of the ◎ button"
+  },
+  "push": {
+    "message": "Move the reader next to the sidebar (off: sidebar overlaps the reader)",
+    "description": "Tooltip of the ⇔ button"
+  },
+  "collapse": {
+    "message": "Collapse sidebar",
+    "description": "Tooltip of the « button"
+  },
+  "levels": {
+    "message": "Levels shown",
+    "description": "Accessible name of the level selector"
+  },
+  "levelsAll": {
+    "message": "All levels",
+    "description": "Level selector option"
+  },
+  "levelsChapters": {
+    "message": "Chapters only",
+    "description": "Level selector option"
+  },
+  "levelsUpTo": {
+    "message": "Up to level $LEVEL$",
+    "description": "Level selector option",
+    "placeholders": {
+      "level": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "resize": {
+    "message": "Change width",
+    "description": "Tooltip of the resize handle"
+  },
+  "notLoaded": {
+    "message": "No table of contents loaded yet – press ↻.",
+    "description": "Status message"
+  },
+  "jumpedSuffix": {
+    "message": " (last jumped to)",
+    "description": "Appended to the tooltip of the entry last jumped to"
+  },
+  "readerNotFound": {
+    "message": "Reader not recognized – has Amazon changed the page?",
+    "description": "Status message"
+  },
+  "errNoButton": {
+    "message": "The reader's table-of-contents button was not found.",
+    "description": "Error message"
+  },
+  "errNotOpened": {
+    "message": "The reader's table of contents did not open.",
+    "description": "Error message"
+  },
+  "errNotClosed": {
+    "message": "The Kindle menu could not be closed.",
+    "description": "Error message"
+  },
+  "errNoEntries": {
+    "message": "No entries were found in the reader's table of contents.",
+    "description": "Error message"
+  },
+  "errEntryMissing": {
+    "message": "Entry not found in the reader – re-read the table of contents with ↻.",
+    "description": "Error message"
+  }
+}

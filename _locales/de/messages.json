@@ -1,0 +1,100 @@
+{
+  "extName": {
+    "message": "Better TOC for Kindle Cloud Reader",
+    "description": "Name of the extension"
+  },
+  "extDescription": {
+    "message": "Zeigt das Inhaltsverzeichnis des Kindle-Web-Readers als dauerhaft sichtbare Seitenleiste an, markiert das aktuelle Kapitel und springt sofort zu Kapiteln.",
+    "description": "Extension description"
+  },
+  "tabTitle": {
+    "message": "Inhaltsverzeichnis anzeigen",
+    "description": "Tooltip of the tab shown when the sidebar is collapsed"
+  },
+  "tabLabel": {
+    "message": "☰ Inhalt",
+    "description": "Label of the tab shown when the sidebar is collapsed"
+  },
+  "sidebarLabel": {
+    "message": "Inhaltsverzeichnis",
+    "description": "Accessible name of the sidebar"
+  },
+  "heading": {
+    "message": "Inhalt",
+    "description": "Sidebar heading"
+  },
+  "refresh": {
+    "message": "Inhaltsverzeichnis neu einlesen",
+    "description": "Tooltip of the ↻ button"
+  },
+  "track": {
+    "message": "Aktuelle Leseposition beim Blättern mitführen (blauer Balken)",
+    "description": "Tooltip of the ◎ button"
+  },
+  "push": {
+    "message": "Reader neben die Leiste schieben (aus: Leiste liegt über dem Reader)",
+    "description": "Tooltip of the ⇔ button"
+  },
+  "collapse": {
+    "message": "Leiste einklappen",
+    "description": "Tooltip of the « button"
+  },
+  "levels": {
+    "message": "Angezeigte Ebenen",
+    "description": "Accessible name of the level selector"
+  },
+  "levelsAll": {
+    "message": "Alle Ebenen",
+    "description": "Level selector option"
+  },
+  "levelsChapters": {
+    "message": "Nur Kapitel",
+    "description": "Level selector option"
+  },
+  "levelsUpTo": {
+    "message": "Bis Ebene $LEVEL$",
+    "description": "Level selector option",
+    "placeholders": {
+      "level": {
+        "content": "$1",
+        "example": "2"
+      }
+    }
+  },
+  "resize": {
+    "message": "Breite ändern",
+    "description": "Tooltip of the resize handle"
+  },
+  "notLoaded": {
+    "message": "Noch kein Inhaltsverzeichnis eingelesen – ↻ drücken.",
+    "description": "Status message"
+  },
+  "jumpedSuffix": {
+    "message": " (zuletzt angesprungen)",
+    "description": "Appended to the tooltip of the entry last jumped to"
+  },
+  "readerNotFound": {
+    "message": "Reader nicht erkannt – hat Amazon die Seite umgebaut?",
+    "description": "Status message"
+  },
+  "errNoButton": {
+    "message": "Inhaltsverzeichnis-Knopf des Readers nicht gefunden.",
+    "description": "Error message"
+  },
+  "errNotOpened": {
+    "message": "Das Inhaltsverzeichnis des Readers hat sich nicht geöffnet.",
+    "description": "Error message"
+  },
+  "errNotClosed": {
+    "message": "Das Kindle-Menü ließ sich nicht schließen.",
+    "description": "Error message"
+  },
+  "errNoEntries": {
+    "message": "Im Inhaltsverzeichnis des Readers wurden keine Einträge gefunden.",
+    "description": "Error message"
+  },
+  "errEntryMissing": {
+    "message": "Eintrag im Reader nicht gefunden – Verzeichnis mit ↻ neu einlesen.",
+    "description": "Error message"
+  }
+}
