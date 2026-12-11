@@ -32,7 +32,7 @@ Den Kopierschutz der Bücher berührt sie nicht.
 
 ## Installieren
 
-Aus dem Firefox-Add-on-Store (sobald gelistet) oder selbst gebaut:
+Aus dem Firefox-Add-on-Store: **[Better TOC for Kindle Cloud Reader](https://addons.mozilla.org/firefox/addon/kindle-better-toc/)** – oder selbst gebaut:
 
 ### Selbst gebaut (Firefox ESR, Developer Edition, Nightly)
 

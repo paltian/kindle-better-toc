@@ -3,6 +3,9 @@
 Texts to paste into the Developer Hub. Name and description in the package come from `_locales`.
 
 - **Name:** Better TOC for Kindle Cloud Reader
+- **Slug:** kindle-better-toc (max. 30 characters) – https://addons.mozilla.org/firefox/addon/kindle-better-toc/
+- **Platforms:** Firefox (desktop) only, not tested on Android
+- **Source code upload:** not needed (no build step, no minifier)
 - **Categories:** Other
 - **License:** MIT
 - **Homepage:** https://github.com/paltian/kindle-better-toc
@@ -63,3 +66,5 @@ Texts to paste into the Developer Hub. Name and description in the package come 
 > To avoid re-opening Kindle's slow table-of-contents menu, the content script reads three values from the page's React component data via `wrappedJSObject` (read-only, located by property name): `tocNode.position` of the menu entries (chapter positions, read once per book), `currentPosition` in the reader state (polled twice per second to highlight the current chapter), and calls the page's own `moveToPosition(position)` navigation function when the user clicks a chapter – the same function Kindle's own menu uses. It also reports a narrower `innerWidth` to the page while the sidebar takes up space, so the reader lays out its pages in the remaining area (`patchViewport` in `content.js`).
 >
 > The book content and its DRM are not accessed.
+>
+> Testing requires an Amazon account with at least one Kindle book (free books work), opened at https://read.amazon.com.

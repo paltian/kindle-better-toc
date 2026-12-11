@@ -36,7 +36,7 @@ The user interface is available in English and German (following the browser lan
 
 ## Install
 
-From the Firefox Add-ons site (once listed), or build it yourself:
+From the Firefox Add-ons site: **[Better TOC for Kindle Cloud Reader](https://addons.mozilla.org/firefox/addon/kindle-better-toc/)** – or build it yourself:
 
 ### Build it yourself (Firefox ESR, Developer Edition, Nightly)
 
