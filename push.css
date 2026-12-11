@@ -1,0 +1,18 @@
+/* "Reader verschieben": Der Reader bekommt links Platz für die Leiste.
+   transform macht <body> zum Bezugsrahmen auch für position:fixed-Elemente des Readers,
+   sodass sie mit verschoben werden. Die Leiste selbst hängt außerhalb von <body>. */
+html.ktoc-push body {
+  margin-left: var(--ktoc-w, 300px) !important;
+  width: calc(100vw - var(--ktoc-w, 300px)) !important;
+  max-width: calc(100vw - var(--ktoc-w, 300px)) !important;
+  height: 100vh !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transform: translateZ(0) !important;
+}
+
+/* Während die Leiste im Hintergrund das Kindle-Menü öffnet, bleibt es unsichtbar. */
+html.ktoc-busy ion-menu.side-menu {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}

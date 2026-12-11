@@ -1,0 +1,28 @@
+{
+  "manifest_version": 2,
+  "name": "Better TOC for Kindle Cloud Reader",
+  "version": "0.5.0",
+  "description": "Zeigt im Kindle-Web-Reader ein dauerhaft sichtbares Inhaltsverzeichnis als Seitenleiste an.",
+  "homepage_url": "https://github.com/paltian/kindle-better-toc",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "kindle-better-toc@paltian.github.io",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://read.amazon.com/*",
+        "https://read.amazon.de/*",
+        "https://lesen.amazon.de/*",
+        "https://read.amazon.co.uk/*"
+      ],
+      "js": ["content.js"],
+      "css": ["push.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
