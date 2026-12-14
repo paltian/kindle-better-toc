@@ -1,4 +1,4 @@
-# Better TOC for Kindle Cloud Reader (Firefox)
+# Kindle Inhaltsverzeichnis Plus (Firefox)
 
 [English](README.md) · **Deutsch**
 
@@ -32,7 +32,7 @@ Den Kopierschutz der Bücher berührt sie nicht.
 
 ## Installieren
 
-Aus dem Firefox-Add-on-Store: **[Better TOC for Kindle Cloud Reader](https://addons.mozilla.org/firefox/addon/kindle-better-toc/)** – oder selbst gebaut:
+Aus dem Firefox-Add-on-Store: **[Kindle Inhaltsverzeichnis Plus](https://addons.mozilla.org/firefox/addon/kindle-better-toc/)** – oder selbst gebaut:
 
 ### Selbst gebaut (Firefox ESR, Developer Edition, Nightly)
 
