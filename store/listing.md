@@ -18,13 +18,16 @@ Texts to paste into the Developer Hub. Name and description in the package come 
 
 ## English
 
+Search terms people use: Kindle TOC, Kindle contents, Kindle table of contents, Kindle chapters. Keep them in
+the summary and the first sentence of the description – AMO weights name and summary most.
+
 **Summary** (max. 250 characters)
 
-> Shows the table of contents of the Kindle Cloud Reader as a permanently visible sidebar, highlights the current chapter and jumps to chapters instantly. Unofficial, not affiliated with Amazon.
+> Kindle TOC sidebar: shows the table of contents (TOC) of the Kindle Cloud Reader permanently next to the book, highlights the current chapter and jumps to any chapter instantly.
 
 **Description**
 
-> The table of contents in Amazon's Kindle Cloud Reader (read.amazon.com) is hidden in a menu that closes again and again. This extension shows it as a fixed sidebar next to the book.
+> A permanent table of contents (TOC) for the Kindle Cloud Reader (read.amazon.com). Kindle's own contents menu closes again and again – this extension shows all chapters in a fixed sidebar next to the book.
 >
 > • Click an entry to jump straight to the chapter.
 > • A blue bar marks the chapter you are currently reading and moves along as you turn pages.
