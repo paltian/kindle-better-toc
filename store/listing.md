@@ -2,7 +2,7 @@
 
 Texts to paste into the Developer Hub. Name and description in the package come from `_locales`.
 
-- **Name:** Kindle Better TOC (en) / Kindle Inhaltsverzeichnis Plus (de) – keep in sync with `extName` in `_locales`
+- **Name:** Kindle Chapter Sidebar (en) / Kindle Inhaltsverzeichnis Plus (de) – keep in sync with `extName` in `_locales`
 - **Slug:** kindle-better-toc (max. 30 characters) – https://addons.mozilla.org/firefox/addon/kindle-better-toc/
 - **Platforms:** Firefox (desktop) only, not tested on Android. Do not add `gecko_android` to the
   manifest: AMO treats it as "compatible with Firefox for Android".

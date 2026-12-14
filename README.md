@@ -1,4 +1,4 @@
-# Kindle Better TOC (Firefox)
+# Kindle Chapter Sidebar (Firefox)
 
 **English** · [Deutsch](README.de.md)
 
@@ -36,7 +36,7 @@ The user interface is available in English and German (following the browser lan
 
 ## Install
 
-From the Firefox Add-ons site: **[Kindle Better TOC](https://addons.mozilla.org/firefox/addon/kindle-better-toc/)** – or build it yourself:
+From the Firefox Add-ons site: **[Kindle Chapter Sidebar](https://addons.mozilla.org/firefox/addon/kindle-better-toc/)** – or build it yourself:
 
 ### Build it yourself (Firefox ESR, Developer Edition, Nightly)
 
