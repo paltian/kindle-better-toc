@@ -2,12 +2,13 @@
 
 Texts to paste into the Developer Hub. Name and description in the package come from `_locales`.
 
-- **Name:** Kindle Chapter Sidebar (en) / Kindle Inhaltsverzeichnis Plus (de) – keep in sync with `extName` in `_locales`
+- **Name:** Kindle Chapter Sidebar (TOC) (en) / Kindle Inhaltsverzeichnis Plus (de) – keep in sync with `extName` in `_locales`
 - **Slug:** kindle-better-toc (max. 30 characters) – https://addons.mozilla.org/firefox/addon/kindle-better-toc/
 - **Platforms:** Firefox (desktop) only, not tested on Android. Do not add `gecko_android` to the
   manifest: AMO treats it as "compatible with Firefox for Android".
 - **Source code upload:** not needed (no build step, no minifier)
 - **Categories:** Other
+- **Tags:** not offered for this add-on in the Developer Hub
 - **License:** MIT
 - **Homepage:** https://github.com/paltian/kindle-better-toc
 - **Support site:** https://github.com/paltian/kindle-better-toc/issues
