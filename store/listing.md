@@ -4,7 +4,8 @@ Texts to paste into the Developer Hub. Name and description in the package come 
 
 - **Name:** Better TOC for Kindle Cloud Reader
 - **Slug:** kindle-better-toc (max. 30 characters) – https://addons.mozilla.org/firefox/addon/kindle-better-toc/
-- **Platforms:** Firefox (desktop) only, not tested on Android
+- **Platforms:** Firefox (desktop) only, not tested on Android. Do not add `gecko_android` to the
+  manifest: AMO treats it as "compatible with Firefox for Android".
 - **Source code upload:** not needed (no build step, no minifier)
 - **Categories:** Other
 - **License:** MIT
